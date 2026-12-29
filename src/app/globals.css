@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Excellence Driving School — design tokens
+ * Palette: navy #14273E · charcoal #273442 · grey #697786
+ *          green #27815E · light #F5F7F9 · white #FFFFFF
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono-plex);
+  --font-display: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Brand palette */
+  --color-navy: #14273e;
+  --color-navy-soft: #1d3654;
+  --color-charcoal: #273442;
+  --color-grey: #697786;
+  /* Darker tint of the brand grey: passes WCAG AA (≥4.5:1) on #F5F7F9 as
+     well as white, for body-size secondary text. */
+  --color-grey-ink: #5b6876;
+  --color-green: #27815e;
+  --color-green-dark: #1e6a4d;
+  --color-light: #f5f7f9;
+  --color-line: #e3e8ec;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #273442;
+  --card: #ffffff;
+  --card-foreground: #273442;
+  --popover: #ffffff;
+  --popover-foreground: #273442;
+  --primary: #14273e;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f7f9;
+  --secondary-foreground: #273442;
+  --muted: #f5f7f9;
+  --muted-foreground: #697786;
+  --accent: #27815e;
+  --accent-foreground: #ffffff;
+  --destructive: #b42318;
+  --border: #e3e8ec;
+  --input: #cfd7dd;
+  --ring: #27815e;
+  --chart-1: #14273e;
+  --chart-2: #27815e;
+  --chart-3: #697786;
+  --chart-4: #9fb0bd;
+  --chart-5: #dfe5ea;
+  --radius: 0.25rem;
+  --sidebar: #f5f7f9;
+  --sidebar-foreground: #273442;
+  --sidebar-primary: #14273e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1f4;
+  --sidebar-accent-foreground: #273442;
+  --sidebar-border: #e3e8ec;
+  --sidebar-ring: #27815e;
+}
+
+.dark {
+  --background: #14273e;
+  --foreground: #f5f7f9;
+  --card: #1d3654;
+  --card-foreground: #f5f7f9;
+  --popover: #1d3654;
+  --popover-foreground: #f5f7f9;
+  --primary: #f5f7f9;
+  --primary-foreground: #14273e;
+  --secondary: #1d3654;
+  --secondary-foreground: #f5f7f9;
+  --muted: #1d3654;
+  --muted-foreground: #9fb0bd;
+  --accent: #34a37a;
+  --accent-foreground: #ffffff;
+  --destructive: #f97066;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 20%);
+  --ring: #34a37a;
+  --chart-1: #9fb0bd;
+  --chart-2: #34a37a;
+  --chart-3: #f5f7f9;
+  --chart-4: #697786;
+  --chart-5: #1d3654;
+  --sidebar: #1d3654;
+  --sidebar-foreground: #f5f7f9;
+  --sidebar-primary: #34a37a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(255 255 255 / 8%);
+  --sidebar-accent-foreground: #f5f7f9;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: #34a37a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: #14273e;
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Uppercase mono label used above headings (wayfinding signage feel). */
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, "Courier New", monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5b6876;
+  }
+
+  /* Display headline: condensed, tight, confident. */
+  .display {
+    font-family: var(--font-display), "Arial Narrow", "Helvetica Neue", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  /* Horizontal rule that reads as a signage divider. */
+  .rule {
+    border-top: 1px solid #e3e8ec;
+  }
+
+  /* Numbered section marker, e.g. 01 / PROGRAMMES */
+  .section-marker {
+    font-family: var(--font-mono), ui-monospace, "Courier New", monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5b6876;
+  }
+}
